@@ -1,0 +1,93 @@
+diff --git a/dist/rrweb-player.cjs b/dist/rrweb-player.cjs
+index d610276bba57a30148dadf6a03d5eaecd2606586..3157039c511c1fb2bec6299782c3b07e8990c980 100644
+--- a/dist/rrweb-player.cjs
++++ b/dist/rrweb-player.cjs
+@@ -4605,6 +4605,9 @@ function createCache() {
+ const REBUILD_TARGET_ERROR = "rrweb-snapshot.rebuild() cannot rebuild into an unprotected browser document. Use rebuildIntoSandboxedIframe() or set UNSAFE_allowUnprotectedRebuild: true only when you accept the script-execution risk.";
+ const SANDBOXED_IFRAME_ROOT_ERROR = "rrweb-snapshot.createSandboxedIframe() requires root to be connected to a document before creating a sandboxed iframe.";
+ const sandboxedRebuildDocuments = /* @__PURE__ */ new WeakSet();
++// Firefox swaps an iframe's first about:blank document for a new one a task after it is attached:
++// the iframe rrweb created (still sandboxed allow-same-origin only) is what counts.
++const sandboxedRebuildFrames = /* @__PURE__ */ new WeakSet();
+ function isSupportedSandboxedIframe(frameElement) {
+   if (!frameElement || frameElement.tagName !== "IFRAME") {
+     return false;
+@@ -4623,7 +4626,7 @@ function assertRebuildTargetAllowed(options) {
+   if (!win) {
+     return;
+   }
+-  if (sandboxedRebuildDocuments.has(options.doc) && isSupportedSandboxedIframe(win.frameElement)) {
++  if ((sandboxedRebuildDocuments.has(options.doc) || sandboxedRebuildFrames.has(win.frameElement)) && isSupportedSandboxedIframe(win.frameElement)) {
+     return;
+   }
+   throw new Error(REBUILD_TARGET_ERROR);
+@@ -5012,6 +5015,7 @@ function createSandboxedIframe(options) {
+     throw new Error(SANDBOXED_IFRAME_ROOT_ERROR);
+   }
+   sandboxedRebuildDocuments.add(doc);
++  sandboxedRebuildFrames.add(iframe);
+   return iframe;
+ }
+ var __defProp22 = Object.defineProperty;
+diff --git a/dist/rrweb-player.js b/dist/rrweb-player.js
+index 9450399411ae40ae766a9ea2198b3f51d77ce0b6..4f5816b41e39e8e378e64bfc066ccafa2970c67e 100644
+--- a/dist/rrweb-player.js
++++ b/dist/rrweb-player.js
+@@ -4603,6 +4603,9 @@ function createCache() {
+ const REBUILD_TARGET_ERROR = "rrweb-snapshot.rebuild() cannot rebuild into an unprotected browser document. Use rebuildIntoSandboxedIframe() or set UNSAFE_allowUnprotectedRebuild: true only when you accept the script-execution risk.";
+ const SANDBOXED_IFRAME_ROOT_ERROR = "rrweb-snapshot.createSandboxedIframe() requires root to be connected to a document before creating a sandboxed iframe.";
+ const sandboxedRebuildDocuments = /* @__PURE__ */ new WeakSet();
++// Firefox swaps an iframe's first about:blank document for a new one a task after it is attached:
++// the iframe rrweb created (still sandboxed allow-same-origin only) is what counts.
++const sandboxedRebuildFrames = /* @__PURE__ */ new WeakSet();
+ function isSupportedSandboxedIframe(frameElement) {
+   if (!frameElement || frameElement.tagName !== "IFRAME") {
+     return false;
+@@ -4621,7 +4624,7 @@ function assertRebuildTargetAllowed(options) {
+   if (!win) {
+     return;
+   }
+-  if (sandboxedRebuildDocuments.has(options.doc) && isSupportedSandboxedIframe(win.frameElement)) {
++  if ((sandboxedRebuildDocuments.has(options.doc) || sandboxedRebuildFrames.has(win.frameElement)) && isSupportedSandboxedIframe(win.frameElement)) {
+     return;
+   }
+   throw new Error(REBUILD_TARGET_ERROR);
+@@ -5010,6 +5013,7 @@ function createSandboxedIframe(options) {
+     throw new Error(SANDBOXED_IFRAME_ROOT_ERROR);
+   }
+   sandboxedRebuildDocuments.add(doc);
++  sandboxedRebuildFrames.add(iframe);
+   return iframe;
+ }
+ var __defProp22 = Object.defineProperty;
+diff --git a/dist/rrweb-player.umd.cjs b/dist/rrweb-player.umd.cjs
+index f6160450a53b1e69e6c572ca1bb50d0b0bb810df..816468066d4c7ec1370cf1e583599463f6990c39 100644
+--- a/dist/rrweb-player.umd.cjs
++++ b/dist/rrweb-player.umd.cjs
+@@ -4635,6 +4635,9 @@ function createCache() {
+ const REBUILD_TARGET_ERROR = "rrweb-snapshot.rebuild() cannot rebuild into an unprotected browser document. Use rebuildIntoSandboxedIframe() or set UNSAFE_allowUnprotectedRebuild: true only when you accept the script-execution risk.";
+ const SANDBOXED_IFRAME_ROOT_ERROR = "rrweb-snapshot.createSandboxedIframe() requires root to be connected to a document before creating a sandboxed iframe.";
+ const sandboxedRebuildDocuments = /* @__PURE__ */ new WeakSet();
++// Firefox swaps an iframe's first about:blank document for a new one a task after it is attached:
++// the iframe rrweb created (still sandboxed allow-same-origin only) is what counts.
++const sandboxedRebuildFrames = /* @__PURE__ */ new WeakSet();
+ function isSupportedSandboxedIframe(frameElement) {
+   if (!frameElement || frameElement.tagName !== "IFRAME") {
+     return false;
+@@ -4653,7 +4656,7 @@ function assertRebuildTargetAllowed(options) {
+   if (!win) {
+     return;
+   }
+-  if (sandboxedRebuildDocuments.has(options.doc) && isSupportedSandboxedIframe(win.frameElement)) {
++  if ((sandboxedRebuildDocuments.has(options.doc) || sandboxedRebuildFrames.has(win.frameElement)) && isSupportedSandboxedIframe(win.frameElement)) {
+     return;
+   }
+   throw new Error(REBUILD_TARGET_ERROR);
+@@ -5042,6 +5045,7 @@ function createSandboxedIframe(options) {
+     throw new Error(SANDBOXED_IFRAME_ROOT_ERROR);
+   }
+   sandboxedRebuildDocuments.add(doc);
++  sandboxedRebuildFrames.add(iframe);
+   return iframe;
+ }
+ var __defProp222 = Object.defineProperty;

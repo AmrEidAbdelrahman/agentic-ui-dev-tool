@@ -1,0 +1,23 @@
+{
+  "name": "agentic-ui-dev-tool",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "scripts": {
+    "build": "pnpm -r --filter './packages/*' build",
+    "test": "vitest run",
+    "typecheck": "pnpm -r --filter './packages/*' typecheck",
+    "e2e": "pnpm -r --workspace-concurrency=1 --filter './packages/*' --if-present e2e",
+    "build:plugin": "node scripts/build-claude-plugin.mjs",
+    "build:build-plugin": "node scripts/build-standalone-build-plugin.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.0",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

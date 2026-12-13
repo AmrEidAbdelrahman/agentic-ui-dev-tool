@@ -1,0 +1,15 @@
+export { bridgePaths, ensureConfig, findRoot, readConfig, savePaired, DIR, type LocalConfig, type PairedClient } from './config.js';
+export { BRIDGE_API, startDaemon, toolLabel, VERSION, type Daemon, type DaemonOptions, type SessionEvent, type WatchResult } from './server.js';
+export { FileStore } from './store.js';
+export { FrameResolver } from './frames.js';
+export { relativizeAnnotation, toRelative } from './paths.js';
+export { BridgeError, DaemonClient } from './client.js';
+export { ASK_WAIT_SECONDS, BridgeSession, pollEvents, type AskOutcome, type PermissionPrompt, type SessionEvents } from './session.js';
+export { BASE_INSTRUCTIONS, describe, INBOX_HEADING, registerAnnotationTools, serveStdio, type ToolOptions } from './mcp-tools.js';
+export { DEFAULT_DRIVER, DRIVERS, findDriver, type AgentDriver, type DriverCapabilities, type DriverContext, type DriverRun } from './drivers/index.js';
+export { answerEvent, eventText, messageEvent } from './events.js';
+export { channelEvent, claudeCode, createClaudeCodeServer, createMcpServer, INSTRUCTIONS, startChannel } from './drivers/claude-code.js';
+export { createCursorServer, cursor, CURSOR_INSTRUCTIONS, CURSOR_MAX_WAIT_SECONDS, HEARTBEAT_MS } from './drivers/cursor.js';
+export { anyMcp, codex, copilot, createPullServer, gemini, grok, pullDriver, PULL_INSTRUCTIONS, PULL_MAX_WAIT_SECONDS, type PullAgent } from './drivers/pull.js';
+export { runAgent, runMcp } from './run.js';
+export { BIN_DIR, BIN_FILE, installBridge, runSetup, SERVER_NAME, SETUP_AGENTS, setupReport, setupTarget, withTomlServer, writeServer, type SetupAgent, type SetupResult, type SetupTarget } from './setup.js';

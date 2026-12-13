@@ -1,0 +1,44 @@
+{
+  "name": "@agentic-ui/adapter-react",
+  "version": "0.0.0",
+  "description": "Agentic UI adapter that reads React component names, call sites and source locations from fibers in development builds.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool.git",
+    "directory": "packages/adapter-react"
+  },
+  "homepage": "https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool/tree/main/packages/adapter-react#readme",
+  "bugs": {
+    "url": "https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./sourcemap": {
+      "types": "./dist/sourcemap.d.ts",
+      "import": "./dist/sourcemap.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "source-map-js": "^1.2.2"
+  },
+  "dependencies": {
+    "@agentic-ui/core": "workspace:*"
+  }
+}

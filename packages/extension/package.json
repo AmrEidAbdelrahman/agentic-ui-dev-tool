@@ -1,0 +1,49 @@
+{
+  "name": "@agentic-ui/extension",
+  "version": "0.22.41",
+  "description": "Chrome and Firefox extension that runs the Agentic UI toolbar on any site with no code change.",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool.git",
+    "directory": "packages/extension"
+  },
+  "homepage": "https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool/tree/main/packages/extension#readme",
+  "bugs": {
+    "url": "https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:test": "node build.mjs --test",
+    "zip": "node build.mjs --zip",
+    "typecheck": "tsc --noEmit",
+    "e2e": "node build.mjs --test && playwright test"
+  },
+  "devDependencies": {
+    "@agentic-ui/adapter-attributes": "workspace:*",
+    "@agentic-ui/adapter-react": "workspace:*",
+    "@agentic-ui/adapter-vue": "workspace:*",
+    "@agentic-ui/adapter-svelte": "workspace:*",
+    "@agentic-ui/adapter-angular": "workspace:*",
+    "@agentic-ui/bridge": "workspace:*",
+    "@agentic-ui/core": "workspace:*",
+    "@agentic-ui/handler-clipboard": "workspace:*",
+    "@agentic-ui/handler-github": "workspace:*",
+    "@agentic-ui/handler-gitlab": "workspace:*",
+    "@agentic-ui/handler-linear": "workspace:*",
+    "@agentic-ui/handler-clickup": "workspace:*",
+    "@agentic-ui/handler-jira": "workspace:*",
+    "@agentic-ui/handler-azure-devops": "workspace:*",
+    "@agentic-ui/handler-mcp": "workspace:*",
+    "@agentic-ui/handler-slack": "workspace:*",
+    "@agentic-ui/toolbar": "workspace:*",
+    "@playwright/test": "^1.65.0",
+    "@rrweb/record": "2.2.0",
+    "@rrweb/types": "2.2.0",
+    "@types/chrome": "^0.1.4",
+    "esbuild": "^0.28.2",
+    "rrweb-player": "2.2.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "fixture-vite-angular",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite --port 5143 --strictPort", "build": "vite build" },
+  "dependencies": {
+    "@angular/common": "22.2.6",
+    "@angular/compiler": "22.2.6",
+    "@angular/core": "22.2.6",
+    "@angular/platform-browser": "22.2.6",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": { "vite": "^8.3.6" }
+}

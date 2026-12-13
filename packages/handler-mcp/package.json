@@ -1,0 +1,43 @@
+{
+  "name": "@agentic-ui/handler-mcp",
+  "version": "0.0.0",
+  "description": "Agentic UI handler that sends notes to a local coding agent through the Agentic UI bridge.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool.git",
+    "directory": "packages/handler-mcp"
+  },
+  "homepage": "https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool/tree/main/packages/handler-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,iife --global-name AgenticUIMcp --clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@agentic-ui/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@agentic-ui/adapter-react": "workspace:*",
+    "@agentic-ui/bridge": "workspace:*",
+    "@agentic-ui/toolbar": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@playwright/test": "^1.65.0"
+  }
+}

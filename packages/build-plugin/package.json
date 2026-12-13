@@ -1,0 +1,59 @@
+{
+  "name": "@agentic-ui/build-plugin",
+  "version": "0.2.0",
+  "description": "Vite, webpack and Next.js plugin that adds data-source=\"file:line:col\" and data-component to host elements in JSX, Vue and Svelte files, so Agentic UI notes from staging name the component and file.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool.git",
+    "directory": "packages/build-plugin"
+  },
+  "homepage": "https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool/tree/main/packages/build-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "import": "./dist/vite.js",
+      "require": "./dist/vite.cjs"
+    },
+    "./webpack": {
+      "types": "./dist/webpack.d.ts",
+      "import": "./dist/webpack.js",
+      "require": "./dist/webpack.cjs"
+    },
+    "./next": {
+      "types": "./dist/next.d.ts",
+      "import": "./dist/next.js",
+      "require": "./dist/next.cjs"
+    },
+    "./loader": "./dist/loader.cjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/vite.ts src/webpack.ts src/next.ts src/loader.ts --format esm,cjs --cjsInterop --splitting --shims --platform node --target node20 --clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@babel/parser": "^8.1.2",
+    "magic-string": "^1.4.5"
+  },
+  "devDependencies": {
+    "@babel/types": "^8.1.2",
+    "vite": "8.3.6"
+  }
+}

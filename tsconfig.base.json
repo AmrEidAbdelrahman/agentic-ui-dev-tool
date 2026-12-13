@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "declaration": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "paths": {
+      "@agentic-ui/core": [
+        "./packages/core/src/index.ts"
+      ],
+      "@agentic-ui/adapter-react": [
+        "./packages/adapter-react/src/index.ts"
+      ],
+      "@agentic-ui/adapter-react/sourcemap": [
+        "./packages/adapter-react/src/sourcemap.ts"
+      ]
+    }
+  }
+}

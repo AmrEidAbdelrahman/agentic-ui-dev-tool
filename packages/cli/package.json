@@ -1,0 +1,44 @@
+{
+  "name": "@agentic-ui/cli",
+  "version": "0.0.0",
+  "description": "Command-line setup for Agentic UI: adds the toolbar to a project and pairs it with a coding agent.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool/tree/main/packages/cli#readme",
+  "bugs": {
+    "url": "https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool/issues"
+  },
+  "type": "module",
+  "bin": {
+    "agentic-ui": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/cli.ts --format esm --platform node --target node20 --clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@agentic-ui/bridge": "workspace:*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0"
+  }
+}

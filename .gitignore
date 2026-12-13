@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.agentic-ui/
+.next/
+test-results/
+playwright-report/
+fixtures/.init-*/
+
+dist-test/
+*.zip
+dist-staging/
+.angular/
+packages/extension/dist-firefox/
+.env
+.env.*
+!.env.example

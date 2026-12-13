@@ -1,0 +1,18 @@
+{
+  "name": "fixture-next-app",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 5120",
+    "build": "next build"
+  },
+  "dependencies": {
+    "next": "16.4.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "typescript": "^7.0.2"
+  }
+}

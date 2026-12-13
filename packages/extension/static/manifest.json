@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Agentic UI Dev Tool",
+  "short_name": "Agentic UI",
+  "version": "0.22.41",
+  "description": "Click any element, say what should change, and send it with its context to your coding agent, Jira, Linear, GitHub, GitLab and more.",
+  "minimum_chrome_version": "116",
+  "action": {
+    "default_title": "Agentic UI: annotate this page",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage", "sidePanel", "contextMenus", "tabCapture", "offscreen", "notifications"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "side_panel": { "default_path": "sidepanel.html" },
+  "options_page": "options.html",
+  "commands": {
+    "activate": {
+      "suggested_key": { "default": "Alt+Shift+A" },
+      "description": "Open the toolbar and annotate this page"
+    }
+  }
+}

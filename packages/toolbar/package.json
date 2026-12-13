@@ -1,0 +1,40 @@
+{
+  "name": "@agentic-ui/toolbar",
+  "version": "0.0.0",
+  "description": "In-page Agentic UI toolbar: click an element, write what should change, and send it to a coding agent or issue tracker.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool.git",
+    "directory": "packages/toolbar"
+  },
+  "homepage": "https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool/tree/main/packages/toolbar#readme",
+  "bugs": {
+    "url": "https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@agentic-ui/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@agentic-ui/adapter-react": "workspace:*",
+    "@playwright/test": "^1.65.0"
+  }
+}

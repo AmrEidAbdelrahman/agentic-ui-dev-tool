@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["chrome", "node"],
+    "lib": ["ES2022", "DOM", "DOM.Iterable", "WebWorker.ImportScripts"],
+    "paths": {
+      "@agentic-ui/core": ["../core/src/index.ts"],
+      "@agentic-ui/toolbar": ["../toolbar/src/index.ts"],
+      "@agentic-ui/adapter-react": ["../adapter-react/src/index.ts"],
+      "@agentic-ui/adapter-react/sourcemap": ["../adapter-react/src/sourcemap.ts"],
+      "@agentic-ui/adapter-attributes": ["../adapter-attributes/src/index.ts"],
+      "@agentic-ui/adapter-vue": ["../adapter-vue/src/index.ts"],
+      "@agentic-ui/adapter-svelte": ["../adapter-svelte/src/index.ts"],
+      "@agentic-ui/adapter-angular": ["../adapter-angular/src/index.ts"],
+      "@agentic-ui/handler-clipboard": ["../handler-clipboard/src/index.ts"],
+      "@agentic-ui/handler-mcp": ["../handler-mcp/src/index.ts"],
+      "@agentic-ui/handler-jira": ["../handler-jira/src/index.ts"],
+      "@agentic-ui/handler-azure-devops": ["../handler-azure-devops/src/index.ts"],
+      "@agentic-ui/handler-slack": ["../handler-slack/src/index.ts"],
+      "@agentic-ui/handler-github": ["../handler-github/src/index.ts"],
+      "@agentic-ui/handler-gitlab": ["../handler-gitlab/src/index.ts"],
+      "@agentic-ui/handler-linear": ["../handler-linear/src/index.ts"],
+      "@agentic-ui/handler-clickup": ["../handler-clickup/src/index.ts"],
+      "@agentic-ui/bridge": ["../bridge/src/index.ts"]
+    }
+  },
+  "include": ["src", "e2e", "playwright.config.ts"]
+}

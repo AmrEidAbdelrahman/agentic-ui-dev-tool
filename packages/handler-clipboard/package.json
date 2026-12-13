@@ -1,0 +1,41 @@
+{
+  "name": "@agentic-ui/handler-clipboard",
+  "version": "0.0.0",
+  "description": "Agentic UI handler that copies notes to the clipboard as an agent-ready prompt.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool.git",
+    "directory": "packages/handler-clipboard"
+  },
+  "homepage": "https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool/tree/main/packages/handler-clipboard#readme",
+  "bugs": {
+    "url": "https://github.com/AmrEidAbdelrahman/agentic-ui-dev-tool/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,iife --global-name AgenticUIClipboard --clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@agentic-ui/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@agentic-ui/adapter-react": "workspace:*",
+    "@agentic-ui/toolbar": "workspace:*",
+    "@playwright/test": "^1.65.0"
+  }
+}

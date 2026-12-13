@@ -1,0 +1,19 @@
+packages:
+  - packages/*
+  - fixtures/*
+allowBuilds:
+  esbuild: true
+  # Native caches and watchers of the Angular CLI fixture; it builds without them.
+  '@parcel/watcher': false
+  lmdb: false
+  msgpackr-extract: false
+overrides:
+  # rrweb's packages move together; keep them on the version the recorder and player were tested with.
+  rrweb: 2.2.0
+  rrweb-snapshot: 2.2.0
+  '@rrweb/types': 2.2.0
+  '@rrweb/utils': 2.2.0
+  '@rrweb/replay': 2.2.0
+  '@rrweb/packer': 2.2.0
+patchedDependencies:
+  rrweb-player@2.2.0: patches/rrweb-player@2.2.0.patch
